@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>6 Sous - Projet 2 IRISH 3D</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Le Galopin - Projet 2 3D</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:14px/1.4 -apple-system,"Helvetica Neue",sans-serif;color:#26221d;background:#dcd8d0}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -15,7 +15,7 @@ label{display:flex;justify-content:space-between;align-items:center;margin:6px 0
 #mb{display:none}
 @media(max-width:760px){#mb{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3}#mb button{margin:0;padding:12px 4px;text-align:center;font-size:15px;white-space:nowrap}
 #l{display:none;left:10px;right:10px;width:auto;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));max-height:68%;z-index:2}body.menu #l{display:block}#l .fare{display:none}#l button{padding:11px 9px!important;font-size:14.5px}}</style></head><body class="kilit"><canvas id="c"></canvas>
-<div class="p" id="l"><h1>6 Sous - Projet 2 IRISH</h1><small>Cotes estimées</small><br><small>🔒 Meubles verrouillés</small>
+<div class="p" id="l"><h1>Le Galopin - Projet 2</h1><small>Cotes estimées</small><br><small>🔒 Meubles verrouillés</small>
 <h2 class="fare">Souris</h2><div class="g fare"><button data-m="el">✋ Déplacer</button><button data-m="don">↻ Tourner</button></div><h2>Vue</h2><div class="g"><button data-v="maket">Maquette</button><button data-v="ust">Dessus</button><button data-v="bar">Tabac</button><button data-v="salon">Salle</button><button data-v="arka" style="grid-column:1/3">Derrière le tabac</button><button data-v="frigo" style="grid-column:1/3">Frigos</button><button data-v="mbar">Salle bar</button><button data-v="mkor">Dégagement</button><button data-v="teras">Terrasse</button><button data-v="kose">Porte angle</button><button data-v="depo" style="grid-column:1/3">Réserve tabac et accès</button><button data-v="blok" style="grid-column:1/3">Zone WC et fûts</button><button data-v="duvar" style="grid-column:1/3">Murs porteurs</button><button data-v="barm">Bar, face</button><button data-v="bara">Bar, arrière</button></div>
 <div id="dl" hidden style="margin:6px 0 10px;line-height:1.55"><b style="color:#c62828">■ Rouge :</b> ne pas toucher<br><b style="color:#d97a10">■ Orange :</b> avis d’un ingénieur obligatoire<br><b style="color:#2f8f48">■ Vert :</b> cloison probable, à vérifier</div><h2>Capacité</h2><p id="kisi" style="margin:4px 0 10px"></p><h2 class="ed">Retour du bar</h2><div class="g ed"><button data-l="karsi" style="grid-column:1/3">Jusqu’au mur opposé</button><button data-l="dis" style="grid-column:1/3">Jusqu’au mur extérieur</button></div>
 <label class="ed" style="margin-top:8px">Plafond (m)<input type="number" id="hh" min="2" max="5" step="0.05" value="2.6"></label>
@@ -171,6 +171,7 @@ function dekor(){if(D.irish)return irDekor(lmb);D.rooms.forEach(r=>{if(!/Bar|Sal
  birles(DK)}
 
 /* --- style pub irlandais (meme implantation) --- */
+const ISIM='LE GALOPIN'; // nom de l'enseigne
 function irMat(){const kp=(t,mt,o)=>dw(mt,t,o);
 kp(ahsap(1024,512,20,50,16,1),m.ceviz,{roughness:.32});kp(ahsap(1024,512,19,48,16,1),m.wood,{roughness:.36});m.masa=M('#fff',{});kp(ahsap(1024,512,24,56,24,1),m.masa,{roughness:.26});
 {const t=gurul(256,'#55240f',.12);t.repeat.set(3,3);kp(t,m.deri,{roughness:.36,bump:.0014})}
@@ -187,7 +188,7 @@ const irAff=()=>[
  texN(512,704,x=>{const q=x.createRadialGradient(256,300,40,256,350,460);q.addColorStop(0,'#1d7a4a');q.addColorStop(1,'#07331f');x.fillStyle=q;x.fillRect(0,0,512,704);bord(x,512,704,'#dcb45c');trefle(x,256,335,1.9,'#e8c46c');x.textAlign='center';x.fillStyle='#f3deb0';x.font='bold 92px Georgia';x.fillText('FÁILTE',256,142);x.font='italic 46px Georgia';x.fillText('Bienvenue',256,590);x.font='26px Georgia';x.fillText('★  ★  ★',256,640)}),
  texN(512,704,x=>{x.fillStyle='#c08a3a';x.fillRect(0,0,512,704);bord(x,512,704,'#1c1210');x.textAlign='center';x.fillStyle='#1c1210';x.font='bold 104px Georgia';x.fillText('STOUT',256,150);x.fillStyle='#15100e';x.beginPath();x.moveTo(166,220);x.bezierCurveTo(150,330,196,420,194,560);x.lineTo(318,560);x.bezierCurveTo(316,420,362,330,346,220);x.fill();x.fillStyle='#fbefd2';x.beginPath();x.moveTo(166,220);x.quadraticCurveTo(160,262,162,292);x.lineTo(350,292);x.quadraticCurveTo(352,262,346,220);x.quadraticCurveTo(256,192,166,220);x.fill();x.fillStyle='rgba(255,255,255,.16)';x.fillRect(200,310,14,230);x.fillStyle='#3a0d0d';x.font='italic 38px Georgia';x.fillText('noire, douce, crémeuse',256,636)}),
  texN(512,704,x=>{x.fillStyle='#14100d';x.fillRect(0,0,512,704);bord(x,512,704,'#d9ad55');noeud(x,256,365,150,'#d9ad55','#14100d');x.textAlign='center';x.fillStyle='#efd291';x.font='bold 82px Georgia';x.fillText('WHISKEY',256,142);x.font='italic 40px Georgia';x.fillText('fût de chêne',256,632)}),
- texN(1024,1024,x=>{x.drawImage(m.masa.map.image,0,0,1024,1024);x.fillStyle='rgba(20,8,2,.35)';for(let i=0;i<8;i++)x.fillRect(i*128,0,5,1024);x.textAlign='center';x.fillStyle='#f0d59a';x.font='bold 118px Georgia';x.fillText('6 SOUS',512,300);x.font='bold 74px Georgia';x.fillText('IRISH PUB',512,800);trefle(x,512,590,2.3,'#f0d59a')})];
+ texN(1024,1024,x=>{x.drawImage(m.masa.map.image,0,0,1024,1024);x.fillStyle='rgba(20,8,2,.35)';for(let i=0;i<8;i++)x.fillRect(i*128,0,5,1024);x.textAlign='center';x.fillStyle='#f0d59a';x.font='bold 104px Georgia';x.fillText(ISIM,512,300);x.font='bold 74px Georgia';x.fillText('IRISH PUB',512,800);trefle(x,512,590,2.3,'#f0d59a')})];
 const irTab=()=>[
  firca(768,512,(u,v)=>{const c=.34+.1*Math.sin(u*2.2)-(u<.55?.06:0);if(v<.3)return[...kar([120,150,176],[214,214,200],v/.3),.1];if(u<.62-(v-.3)*.25&&v>c-.04){return v<c+.05?[74,130,58,.1]:Math.sin(v*90+u*8)>.2?[92,84,72,1.4]:[62,60,56,1.4]}if(v<.36)return[150,176,184,0];return Math.sin(v*70+u*6)>.75?[226,234,228,.1]:[...kar([66,118,136],[28,66,88],(v-.36)/.6),.1]}),
  firca(768,512,(u,v)=>{const h1=.42+.06*Math.sin(u*5),h2=.58+.05*Math.sin(u*4+2);if(u>.58&&u<.8&&v>.5&&v<.66){if(Math.abs(u-.69)<.016&&v>.56)return[176,40,34,1.57];if((Math.abs(u-.63)<.013||Math.abs(u-.75)<.013)&&v>.55&&v<.6)return[50,60,72,0];return[244,240,226,1.57]}if(u>.56&&u<.82&&v>.42+Math.abs(u-.69)*.35&&v<=.5)return[150,112,58,.6];if(v<h1)return[...kar([128,160,184],[232,226,204],v/.42),.15];if([[.16,.74],[.27,.8],[.38,.71],[.46,.86]].some(q=>Math.hypot(u-q[0],(v-q[1])*.8)<.026))return[246,242,230,0];if(v<h2)return[84,130,70,.2];return Math.abs(v-.7-u*.1)<.008?[140,134,120,.1]:[...kar([70,148,58],[34,92,40],(v-.55)*2.2),1.3]}),
@@ -208,7 +209,7 @@ function irDekor(pl){
  for(let i=0;i<n;i++){const x=X0+(i+.5)*L,w=L-.12;box(w,1.2,.006,m.ayna,x,1.68,.018,DK);const s=new T.Shape();s.moveTo(-w/2,2.05);s.lineTo(-w/2,2.42);s.lineTo(w/2,2.42);s.lineTo(w/2,2.05);s.absellipse(0,2.05,w/2-.001,.27,0,Math.PI,false);const e=say(new T.Mesh(new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false,curveSegments:24}),m.ceviz));e.position.set(x,0,.14);DK.add(e);trf(x);
   [1.06,1.41,1.75].forEach((y,j)=>{if(j){rb(w,.026,.15,.005,m.masa,x,y-.013,.1,DK);box(w-.02,.006,.01,m.sicak,x,y-.029,.165,DK)}for(let k=0;k<9;k++){const u=x-w/2+.1+k*(w-.2)/8;if(j==1&&i%2&&k>2&&k<6)kadeh(DK,u,y,.11);else sise(DK,u,y,.09+.03*(k%2),5*((k+i+j)%6)+[2,1,2,0,1,2,2,0,3][(k*2+i+j*3)%9])}})}
  function trf(x){cil(DK,.035,.035,.012,m.altin,x,2.37,.195,'z',24)}
- rb(Wt+.16,.17,.25,.012,m.ceviz,X0+Wt/2,2.505,.13,DK);box(Wt+.2,.022,.29,m.masa,X0+Wt/2,2.425,.145,DK);{const p=new T.Mesh(new T.PlaneGeometry(2.7,.15),new T.MeshStandardMaterial({map:yazi('6 SOUS  ·  IRISH PUB',2048,114),roughness:.35}));p.position.set(X0+Wt/2,2.512,.259);DK.add(p)}
+ rb(Wt+.16,.17,.25,.012,m.ceviz,X0+Wt/2,2.505,.13,DK);box(Wt+.2,.022,.29,m.masa,X0+Wt/2,2.425,.145,DK);{const p=new T.Mesh(new T.PlaneGeometry(2.7,.15),new T.MeshStandardMaterial({map:yazi(ISIM+'  ·  IRISH PUB',2048,114),roughness:.35}));p.position.set(X0+Wt/2,2.512,.259);DK.add(p)}
  const A=irAff(),B=irTab(),S=6.066-.012,Wd=13.142,Eb=24.356,Wb=18.03,Nb=6.278,Y=1.62,au=m.pirinc;
  tablo(DK,B[0],15.05,Y,S,.95,.63,2);tablo(DK,A[1],16.1,Y,S,.5,.69,2,au);tablo(DK,B[1],17.15,Y,S,.95,.63,2);aplik(15.71,S,2);aplik(16.5,S,2);
  tablo(DK,AF[2],11.809,Y,4.35,.72,.99,3);
@@ -220,7 +221,7 @@ function irDekor(pl){
  // horloge
  {const x=20.2,y=1.95,z=Nb;cil(DK,.19,.19,.03,m.ceviz,x,y,z+.015,'z',36);cil(DK,.155,.155,.004,m.porselen,x,y,z+.032,'z',36);hal(DK,.165,.009,au,x,y,z+.032,'z');for(let i=0;i<12;i++){const a=i*Math.PI/6,b=box(.007,i%3?.018:.03,.003,m.siyah,x+.133*Math.sin(a),y+.133*Math.cos(a),z+.036,DK);b.rotation.z=-a}box(.009,.085,.003,m.siyah,x-.025,y+.033,z+.038,DK).rotation.z=.65;box(.006,.12,.003,m.siyah,x+.052,y+.03,z+.04,DK).rotation.z=-1.05}
  // enseigne de facade
- {const x=20.69,z=14.58;rb(5.2,.46,.1,.015,m.ceviz,x,2.35,z+.05,DK);rb(5.36,.05,.2,.012,m.ceviz,x,2.59,z+.09,DK);const p=new T.Mesh(new T.PlaneGeometry(5,.36),new T.MeshStandardMaterial({map:yazi('6 SOUS  ·  IRISH PUB',2048,148),roughness:.35}));p.position.set(x,2.35,z+.102);DK.add(p)}
+ {const x=20.69,z=14.58;rb(5.2,.46,.1,.015,m.ceviz,x,2.35,z+.05,DK);rb(5.36,.05,.2,.012,m.ceviz,x,2.59,z+.09,DK);const p=new T.Mesh(new T.PlaneGeometry(5,.36),new T.MeshStandardMaterial({map:yazi(ISIM+'  ·  IRISH PUB',2048,148),roughness:.35}));p.position.set(x,2.35,z+.102);DK.add(p)}
  birles(DK)}
 
 /* eşyalar */
